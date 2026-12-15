@@ -188,10 +188,15 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
     <ul>
       <li><a href="pdf/ch13_attention.pdf">Ch. 13 — Making attention cheap</a></li>
       <li><a href="pdf/ch14_parallelism.pdf">Ch. 14 — Distributing the model</a></li>
+      <li><a href="pdf/appC_collectives.pdf">Appendix C — What NCCL actually does</a> (companion to Ch. 14: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism)</li>
       <li><a href="pdf/ch21_context.pdf">Ch. 21 — Extending context</a></li>
       <li><a href="pdf/ch25_rl_reasoning.pdf">Ch. 25 — RL for reasoning (GRPO · veRL)</a></li>
       <li><a href="pdf/ch26_distillation.pdf">Ch. 26 — Distillation</a></li>
       <li><a href="interactive/attention.html">The attention zoo</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/ch13_attention.ipynb">Ch. 13 lab ▸</a></li>
+    </ul>
+    <span class="lbl">Labs (Colab)</span>
+    <ul>
+      <li><a href="labs/lab23_sft.ipynb">Lab 23 · SFT done cheaply: the Tülu 3 recipe (1% stratified, 80%) + human-written Spanish from Aya (20%) on Qwen3-1.7B-Base — mix distribution, base-first probes incl. Trueque, the loss mask, LoRA vs QLoRA vs full fine-tuning on a T4 (memory and minutes measured), comparison with Qwen3-1.7B and Tülu-3-8B-SFT, optional 10% run, Persona-IF ablation</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/lab23_sft.ipynb">open ▸</a></li>
     </ul>
     <span class="lbl">Papers</span>
     <ul>
@@ -201,6 +206,10 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="https://arxiv.org/abs/2501.19393">s1: Simple Test-Time Scaling</a> — 1,000 reasoning traces; budget forcing</li>
       <li><a href="https://arxiv.org/abs/2501.17161">SFT Memorizes, RL Generalizes</a> — the division of labor between the two stages</li>
       <li><a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> — the open post-training recipe: SFT → DPO → RLVR</li>
+      <li><a href="https://arxiv.org/abs/2406.09279">Unpacking DPO and PPO (Tülu 2.5)</a> — what the preference stage actually needs</li>
+      <li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious</a> · <a href="https://allenai.org/blog/olmo3">Olmo 3 and the Dolci post-training suite</a> — the Tülu recipe on a fully open base; Instruct / Think / RL-Zero pathways</li>
+      <li><a href="https://arxiv.org/abs/2402.00159">Dolma</a> · <a href="https://arxiv.org/abs/2409.02060">OLMoE</a> · <a href="https://arxiv.org/abs/2409.17146">Molmo and PixMo</a> — the rest of the open line: pre-training data, MoE, and an open VLM recipe</li>
+      <li><a href="https://huggingface.co/datasets/latam-gpt/Trueque-Benchmark-beta-0.1">Trueque</a> · <a href="https://huggingface.co/datasets/latam-gpt/CHOCLO">CHOCLO</a> — LatamGPT's regional knowledge benchmarks, used as the post-SFT probe that should <em>not</em> move</li>
       <li><a href="https://arxiv.org/abs/2310.05914">NEFTune</a> — noisy embeddings for instruction tuning</li>
     </ul>
     <span class="lbl">Blogs</span>
@@ -208,6 +217,7 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="https://thinkingmachines.ai/blog/lora/">LoRA Without Regret</a> (Thinking Machines, 2025) — all layers, 10× learning rate, capacity in bits</li>
       <li><a href="https://huggingface.co/docs/trl/main/en/sft_trainer">TRL SFTTrainer</a> — assistant-only loss, packing, chat templates</li>
       <li><a href="https://huggingface.co/docs/peft/index">PEFT documentation</a> — LoRA / QLoRA configuration</li>
+      <li><a href="https://github.com/allenai/open-instruct">open-instruct</a> (Ai2) — the training and decontamination code behind Tülu and OLMo post-training</li>
     </ul>
     <span class="lbl">Videos</span>
     <ul><li><span class="soon">coming soon</span></li></ul>
@@ -224,10 +234,36 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="pdf/ch28_safety.pdf">Ch. 28 — Safety, refusals, and calibration</a></li>
       <li><a href="pdf/ch09_evals.pdf">Ch. 9 — How you'll know it's working</a></li>
     </ul>
+    <span class="lbl">Labs (Colab)</span>
+    <ul>
+      <li><span class="soon">Lab 9 · the harness with error bars: lm-eval pinned configs, bootstrap/CLT intervals, prompt-sensitivity sweep, paired tests between checkpoints · coming</span></li>
+      <li><span class="soon">Lab C · build a domain benchmark: 150 items from regulation / banking / code sources, two-annotator κ, decontamination, answer-order shuffle, IRT pruning to ~100, run three models · coming</span></li>
+      <li><span class="soon">Lab 28 · safety, refusals and calibration: XSTest + OR-Bench frontier, calibration curves and ECE, a judge-bias battery · coming</span></li>
+    </ul>
     <span class="lbl">Papers</span>
-    <ul><li><span class="soon">coming soon</span></li></ul>
+    <ul>
+      <li><a href="https://arxiv.org/abs/2405.14782">Lessons from the Trenches on Reproducible Evaluation of Language Models</a> (EleutherAI) — why pinned configs and the harness exist</li>
+      <li><a href="https://arxiv.org/abs/2411.00640">Adding Error Bars to Evals</a> (Anthropic) — CLT intervals, clustered questions, paired differences, power</li>
+      <li><a href="https://arxiv.org/abs/2402.14992">tinyBenchmarks</a> — ~100 IRT-selected items estimate a full benchmark within ~2 points</li>
+      <li><a href="https://arxiv.org/abs/2406.04127">Are We Done with MMLU? (MMLU-Redux)</a> · <a href="https://arxiv.org/abs/2406.01574">MMLU-Pro</a> · <a href="https://arxiv.org/abs/2311.12022">GPQA</a> — errors in canonical sets, and harder replacements</li>
+      <li><a href="https://arxiv.org/abs/2406.19314">LiveBench</a> · <a href="https://arxiv.org/abs/2403.07974">LiveCodeBench</a> · <a href="https://arxiv.org/abs/2406.15877">BigCodeBench</a> — contamination-free by construction; code beyond HumanEval</li>
+      <li><a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge</a> · <a href="https://arxiv.org/abs/2404.04475">Length-Controlled AlpacaEval</a> · <a href="https://arxiv.org/abs/2406.11939">Arena-Hard</a> · <a href="https://arxiv.org/abs/2410.12784">JudgeBench</a> · <a href="https://arxiv.org/abs/2405.01535">Prometheus 2</a> · <a href="https://arxiv.org/abs/2511.21140">How to Correctly Report LLM-as-a-Judge Evaluations</a> — judges, their biases, testing the judge, reporting</li>
+      <li><a href="https://arxiv.org/abs/2311.07911">IFEval</a> · <a href="https://arxiv.org/abs/2406.12045">τ-bench</a> — verifiable instruction following and tool-use agents</li>
+      <li><a href="https://arxiv.org/abs/2308.11462">LegalBench</a> · <a href="https://arxiv.org/abs/2402.12659">FinBen</a> — how domain benchmarks for regulation and finance were built</li>
+      <li><a href="https://arxiv.org/abs/2412.03304">Global MMLU</a> · <a href="https://arxiv.org/abs/2411.19799">INCLUDE</a> · <a href="https://arxiv.org/abs/2507.00999">La Leaderboard</a> · <a href="https://huggingface.co/datasets/latam-gpt/Trueque-Benchmark-beta-0.1">Trueque</a> · <a href="https://huggingface.co/datasets/latam-gpt/CHOCLO">CHOCLO</a> — Spanish varieties and Latin American knowledge</li>
+      <li><a href="https://arxiv.org/abs/2411.12990">BetterBench</a> — a 46-point checklist for benchmark quality; the acceptance test for Lab C</li>
+      <li><a href="https://arxiv.org/abs/2405.00332">GSM1k</a> · <a href="https://arxiv.org/abs/2504.20879">The Leaderboard Illusion</a> · <a href="https://arxiv.org/abs/2308.01263">XSTest</a> · <a href="https://arxiv.org/abs/2405.20947">OR-Bench</a> — contamination, leaderboard gaming, over-refusal</li>
+    </ul>
     <span class="lbl">Blogs</span>
-    <ul><li><span class="soon">coming soon</span></li></ul>
+    <ul>
+      <li><a href="https://github.com/huggingface/evaluation-guidebook">The LLM Evaluation Guidebook</a> (Clémentine Fourrier, Hugging Face) — the most complete practical treatment</li>
+      <li><a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">A statistical approach to model evaluations</a> (Anthropic) — companion to the error-bars paper</li>
+      <li><a href="https://hamel.dev/blog/posts/evals/">Your AI Product Needs Evals</a> · <a href="https://hamel.dev/blog/posts/llm-judge/">Creating a LLM-as-a-Judge That Drives Business Results</a> (Hamel Husain)</li>
+      <li><a href="https://eugeneyan.com/writing/evals/">Task-Specific LLM Evals that Do &amp; Don't Work</a> · <a href="https://eugeneyan.com/writing/llm-evaluators/">Evaluating the Effectiveness of LLM-Evaluators</a> (Eugene Yan)</li>
+      <li><a href="https://huggingface.co/spaces/open-llm-leaderboard/blog">Open LLM Leaderboard v2</a> — why benchmarks saturate and get replaced</li>
+      <li><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a> · <a href="https://inspect.aisi.org.uk/">Inspect</a> (UK AISI) · <a href="https://github.com/openai/simple-evals">simple-evals</a> (OpenAI) — the harnesses to standardize on</li>
+      <li><a href="https://vgaraujov.github.io/posts/2026/blog-latamgpt-benchmarks/">What LatamGPT Knows (and Doesn't)</a> · <a href="https://vgaraujov.github.io/posts/2026/blog-latamgpt-continued-pretraining/">Local Knowledge at a Price</a> (V. Araujo) — independent runs of Trueque and CHOCLO</li>
+    </ul>
     <span class="lbl">Videos</span>
     <ul><li><span class="soon">coming soon</span></li></ul>
   </td>
@@ -251,7 +287,7 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
 </tbody>
 </table>
 
-<p style="margin-top:26px"><b style="color:var(--accent)">Appendices</b> — <a href="pdf/appA_software_stack.pdf">A · The software stack</a> · <a href="pdf/appB_notation.pdf">B · Notation, conventions, and the running example</a></p>
+<p style="margin-top:26px"><b style="color:var(--accent)">Appendices</b> — <a href="pdf/appA_software_stack.pdf">A · The software stack</a> · <a href="pdf/appB_notation.pdf">B · Notation, conventions, and the running example</a> · <a href="pdf/appC_collectives.pdf">C · What NCCL actually does: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism</a></p>
 
 <div class="note">Materials on this page grow as the program runs: each phase gains book chapters, papers, blogs, session videos, and lab notebooks. If a link says <em>coming soon</em>, it is being written or recorded.</div>
 
