@@ -190,7 +190,6 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="pdf/ch14_parallelism.pdf">Ch. 14 — Distributing the model</a></li>
       <li><a href="pdf/appC_collectives.pdf">Appendix C — What NCCL actually does</a> (companion to Ch. 14: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism)</li>
       <li><a href="pdf/ch21_context.pdf">Ch. 21 — Extending context</a></li>
-      <li><a href="pdf/ch25_rl_reasoning.pdf">Ch. 25 — RL for reasoning (GRPO · veRL)</a></li>
       <li><a href="pdf/ch26_distillation.pdf">Ch. 26 — Distillation</a></li>
       <li><a href="interactive/attention.html">The attention zoo</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/ch13_attention.ipynb">Ch. 13 lab ▸</a></li>
     </ul>
@@ -233,12 +232,13 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
     <ul>
       <li><a href="pdf/ch28_safety.pdf">Ch. 28 — Safety, refusals, and calibration</a></li>
       <li><a href="pdf/ch09_evals.pdf">Ch. 9 — How you'll know it's working</a></li>
+      <li><a href="pdf/appD_benchmark.pdf">Appendix D — The benchmark playbook</a> (construct, sourcing, review and κ, decontamination, judges, item analysis, error bars, maintenance; the playbook Lab C executes)</li>
     </ul>
     <span class="lbl">Labs (Colab)</span>
     <ul>
-      <li><span class="soon">Lab 9 · the harness with error bars: lm-eval pinned configs, bootstrap/CLT intervals, prompt-sensitivity sweep, paired tests between checkpoints · coming</span></li>
-      <li><span class="soon">Lab C · build a domain benchmark: 150 items from regulation / banking / code sources, two-annotator κ, decontamination, answer-order shuffle, IRT pruning to ~100, run three models · coming</span></li>
-      <li><span class="soon">Lab 28 · safety, refusals and calibration: XSTest + OR-Bench frontier, calibration curves and ECE, a judge-bias battery · coming</span></li>
+      <li><a href="labs/lab09_evals.ipynb">Lab 9 · the harness with error bars: a pinned lm-eval run (ARC-C, HellaSwag, GSM8K) on two Qwen3 checkpoints, standard errors three ways, clustered SE on MMLU subjects, a paired test between checkpoints, a four-format prompt-sensitivity sweep, and a run record for the next comparison</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/lab09_evals.ipynb">open in Colab</a></li>
+      <li><a href="labs/labC_domain_benchmark.ipynb">Lab C · build a domain benchmark: a Spanish financial-regulation set drafted from source passages and a code set that is contamination-free by construction; two-annotator review with κ and a human adjudication queue, 8-gram decontamination against Trueque/CHOCLO, answer-order shuffle, item analysis and a 2PL fit, three Qwen3 models with intervals and paired tests, a benchmark file and a datasheet</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/labC_domain_benchmark.ipynb">open in Colab</a></li>
+      <li><a href="labs/lab28_safety.ipynb">Lab 28 · safety, refusals and calibration: XSTest contrast pairs, OR-Bench hard/toxic and a Spanish probe on the over-refusal frontier with error bars; refusal classified two ways with κ; reliability diagrams, ECE, Brier and temperature scaling; a judge-bias battery (position, length, self-preference)</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/lab28_safety.ipynb">open in Colab</a></li>
     </ul>
     <span class="lbl">Papers</span>
     <ul>
@@ -287,7 +287,7 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
 </tbody>
 </table>
 
-<p style="margin-top:26px"><b style="color:var(--accent)">Appendices</b> — <a href="pdf/appA_software_stack.pdf">A · The software stack</a> · <a href="pdf/appB_notation.pdf">B · Notation, conventions, and the running example</a> · <a href="pdf/appC_collectives.pdf">C · What NCCL actually does: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism</a></p>
+<p style="margin-top:26px"><b style="color:var(--accent)">Appendices</b> — <a href="pdf/appA_software_stack.pdf">A · The software stack</a> · <a href="pdf/appB_notation.pdf">B · Notation, conventions, and the running example</a> · <a href="pdf/appC_collectives.pdf">C · What NCCL actually does: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism</a> · <a href="pdf/appD_benchmark.pdf">D · The benchmark playbook</a></p>
 
 <div class="note">Materials on this page grow as the program runs: each phase gains book chapters, papers, blogs, session videos, and lab notebooks. If a link says <em>coming soon</em>, it is being written or recorded.</div>
 
