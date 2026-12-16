@@ -176,7 +176,7 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
 <tr>
   <td class="ph">3<small>Months 3–4</small></td>
   <td><span class="t">A training &amp; fine-tuning pipeline</span>
-  Build a standardized training pipeline on open models: supervised fine-tuning, LoRA/QLoRA, and alignment (DPO) as the use case requires. Experiment tracking, checkpoints, metric logging, and GPU cost discipline — the pipeline should make the efficient path the default path.</td>
+  Build a standardized training pipeline on open models: supervised fine-tuning with LoRA/QLoRA as the use case requires. Experiment tracking, checkpoints, metric logging, and GPU cost discipline — the pipeline should make the efficient path the default path.</td>
   <td class="deliv">An end-to-end, reproducible fine-tuning pipeline, with at least one model adapted to a pilot domain.</td>
   <td class="mat">
     <span class="lbl">Book</span>
@@ -190,7 +190,6 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="pdf/ch14_parallelism.pdf">Ch. 14 — Distributing the model</a></li>
       <li><a href="pdf/appC_collectives.pdf">Appendix C — What NCCL actually does</a> (companion to Ch. 14: the collectives behind DP, FSDP, TP, PP/DualPipe, context and expert parallelism)</li>
       <li><a href="pdf/ch21_context.pdf">Ch. 21 — Extending context</a></li>
-      <li><a href="pdf/ch26_distillation.pdf">Ch. 26 — Distillation</a></li>
       <li><a href="interactive/attention.html">The attention zoo</a> · <a href="https://colab.research.google.com/github/omar-florez/training-efficient-llms/blob/main/labs/ch13_attention.ipynb">Ch. 13 lab ▸</a></li>
     </ul>
     <span class="lbl">Labs (Colab)</span>
@@ -203,10 +202,8 @@ footer{margin-top:64px;border-top:1px solid var(--rule);padding-top:16px;color:v
       <li><a href="https://arxiv.org/abs/2106.09685">LoRA</a> · <a href="https://arxiv.org/abs/2305.14314">QLoRA</a> — low-rank adapters; 65B on one 48GB GPU</li>
       <li><a href="https://arxiv.org/abs/2405.09673">LoRA Learns Less and Forgets Less</a> — where adapters fall short, and what they protect</li>
       <li><a href="https://arxiv.org/abs/2501.19393">s1: Simple Test-Time Scaling</a> — 1,000 reasoning traces; budget forcing</li>
-      <li><a href="https://arxiv.org/abs/2501.17161">SFT Memorizes, RL Generalizes</a> — the division of labor between the two stages</li>
-      <li><a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> — the open post-training recipe: SFT → DPO → RLVR</li>
-      <li><a href="https://arxiv.org/abs/2406.09279">Unpacking DPO and PPO (Tülu 2.5)</a> — what the preference stage actually needs</li>
-      <li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious</a> · <a href="https://allenai.org/blog/olmo3">Olmo 3 and the Dolci post-training suite</a> — the Tülu recipe on a fully open base; Instruct / Think / RL-Zero pathways</li>
+      <li><a href="https://arxiv.org/abs/2411.15124">Tülu 3</a> — the open post-training recipe whose SFT mixture Lab 23 uses</li>
+      <li><a href="https://arxiv.org/abs/2501.00656">2 OLMo 2 Furious</a> · <a href="https://allenai.org/blog/olmo3">Olmo 3 and the Dolci post-training suite</a> — the Tülu SFT recipe on a fully open base</li>
       <li><a href="https://arxiv.org/abs/2402.00159">Dolma</a> · <a href="https://arxiv.org/abs/2409.02060">OLMoE</a> · <a href="https://arxiv.org/abs/2409.17146">Molmo and PixMo</a> — the rest of the open line: pre-training data, MoE, and an open VLM recipe</li>
       <li><a href="https://huggingface.co/datasets/latam-gpt/Trueque-Benchmark-beta-0.1">Trueque</a> · <a href="https://huggingface.co/datasets/latam-gpt/CHOCLO">CHOCLO</a> — LatamGPT's regional knowledge benchmarks, used as the post-SFT probe that should <em>not</em> move</li>
       <li><a href="https://arxiv.org/abs/2310.05914">NEFTune</a> — noisy embeddings for instruction tuning</li>
